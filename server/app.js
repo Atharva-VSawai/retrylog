@@ -45,7 +45,11 @@ app.post(
 app.patch(
   "/api/checks/:id",
   route(async (req, res) => {
-    const { status, owner, note } = req.body;
+    const {
+      status = req.check.status,
+      owner = req.check.owner,
+      note = req.check.note,
+    } = req.body;
     if (!states.includes(status))
       return res.status(400).json({ error: "Unknown status." });
     Object.assign(req.check, {
