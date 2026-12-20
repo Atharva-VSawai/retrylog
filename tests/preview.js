@@ -24,6 +24,10 @@ try {
   assert.match(await coupon.innerText(), /42%/);
   await page.screenshot({ path: "docs/monitor.png", fullPage: true });
   await coupon.click();
+  await page.getByRole("combobox", { name: "Status" }).selectOption("Resolved");
+  await page
+    .getByRole("combobox", { name: "Status" })
+    .selectOption("Investigating");
   await page.screenshot({ path: "docs/review.png" });
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });

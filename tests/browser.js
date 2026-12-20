@@ -13,7 +13,7 @@ try {
   const field = (label) => page.getByLabel(label, { exact: true });
   await page.goto(db.url);
   await page.getByText("Applies coupon before payment").click();
-  await field("Status").selectOption("Resolved");
+  await page.getByRole("combobox", { name: "Status" }).selectOption("Resolved");
   await field("Owner").fill("Kai");
   await button("Save changes").click();
   await page.locator("dialog").waitFor({ state: "detached" });
@@ -29,7 +29,10 @@ try {
   await page.locator("dialog").waitFor({ state: "detached" });
   await page.reload();
   await page.getByText("Applies coupon before payment").click();
-  assert.equal(await field("Status").inputValue(), "Investigating");
+  assert.equal(
+    await page.getByRole("combobox", { name: "Status" }).inputValue(),
+    "Investigating",
+  );
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });
   await button("Add test").click();
