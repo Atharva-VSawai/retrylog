@@ -1,0 +1,27 @@
+{
+  "name": "retrylog",
+  "version": "1.0.0",
+  "description": "Local CI retry tracker for flaky tests",
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "seed": "node --env-file-if-exists=.env server/seed.js",
+    "test": "node --env-file-if-exists=.env --test tests/api.test.js",
+    "test:ui": "node --env-file-if-exists=.env tests/browser.js"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "express": "^4.22.2",
+    "lucide-react": "^0.563.0",
+    "mongoose": "^8.23.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "prettier": "^3.9.9",
+    "vite": "^7.3.6"
+  }
+}
