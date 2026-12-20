@@ -77,6 +77,7 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ error: "Invalid JSON." });
   if (err.status === 413)
     return res.status(413).json({ error: "Request too large." });
-  if (err.status === 400) return res.status(400).json({ error: err.message });
+  if (err.status === 400 || err.status === 409)
+    return res.status(err.status).json({ error: err.message });
   res.status(500).json({ error: "Storage unavailable. Try again." });
 });

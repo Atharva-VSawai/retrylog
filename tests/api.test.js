@@ -58,7 +58,13 @@ test("case-folded uniqueness, partial triage, duplicate runs and reopening", asy
   );
   assert.equal(closed.owner, "Dev");
   await call("PATCH", { version: 0, status: "Watching" }, path, 409);
-  await call("POST", { ...base, version: closed.__v }, path + "/runs", 409);
+  const duplicate = await call(
+    "POST",
+    { ...base, version: closed.__v },
+    path + "/runs",
+    409,
+  );
+  assert.match(duplicate.error, /already logged/);
   const pass = await call(
     "POST",
     { version: closed.__v, id: "102", outcome: "passed" },
