@@ -158,12 +158,7 @@ export function Editor({ item, close, saved }) {
               Back
             </button>
           ) : (
-            <button
-              disabled={busy}
-              type="button"
-              disabled={busy}
-              onClick={close}
-            >
+            <button disabled={busy} type="button" onClick={close}>
               Cancel
             </button>
           )}
